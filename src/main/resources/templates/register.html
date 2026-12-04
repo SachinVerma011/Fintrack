@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>FinTrack | Register</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/auth.css}">
+</head>
+
+<body>
+
+<div class="auth-layout">
+
+    <section class="brand-panel">
+
+        <div class="brand-logo">▥ FinTrack</div>
+
+        <span class="brand-tag">
+            SMART FINANCIAL MANAGEMENT
+        </span>
+
+        <h1>Build a better<br>financial future.</h1>
+
+        <p>
+            Start managing your money with
+            a smarter personal finance platform.
+        </p>
+
+        <div class="feature">
+            ✓ Manage daily transactions
+        </div>
+
+        <div class="feature">
+            ✓ Monitor your spending habits
+        </div>
+
+        <div class="feature">
+            ✓ Achieve your financial goals
+        </div>
+
+        <div class="brand-footer">
+            FinTrack — Your money, your control.
+        </div>
+
+    </section>
+
+    <section class="form-panel">
+
+        <div class="auth-card">
+
+            <div class="auth-label">GET STARTED</div>
+
+            <h2>Create your account</h2>
+
+            <p class="subtitle">
+                Start your financial journey today.
+            </p>
+
+            <div th:if="${error}"
+                 th:text="${error}"
+                 class="alert alert-error">
+            </div>
+
+            <form th:action="@{/register}"
+                  th:object="${user}"
+                  method="post">
+
+                <label for="name">Full Name</label>
+
+                <input type="text"
+                       th:field="*{name}"
+                       placeholder="Enter your full name"
+                       maxlength="100"
+                       required>
+
+                <small class="field-error"
+                       th:errors="*{name}">
+                </small>
+
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       th:field="*{email}"
+                       placeholder="you@example.com"
+                       maxlength="254"
+                       autocomplete="email"
+                       required>
+
+                <small class="field-error"
+                       th:errors="*{email}">
+                </small>
+
+                <label for="password">Password</label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Minimum 8 characters"
+                       minlength="8"
+                       maxlength="72"
+                       autocomplete="new-password"
+                       required>
+
+                <small class="field-error"
+                       th:errors="*{password}">
+                </small>
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <input type="password"
+                       id="confirmPassword"
+                       name="confirmPassword"
+                       placeholder="Re-enter your password"
+                       autocomplete="new-password"
+                       required>
+
+                <small class="field-error"
+                       th:errors="*{confirmPassword}">
+                </small>
+
+                <button type="submit"
+                        class="primary-btn">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <p class="auth-link">
+                Already have an account?
+                <a th:href="@{/login}">Sign in</a>
+            </p>
+
+            <div class="secure-note">
+                Your password is protected using BCrypt.
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

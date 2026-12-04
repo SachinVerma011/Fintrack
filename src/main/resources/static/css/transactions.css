@@ -1,0 +1,239 @@
+
+/* Transaction Page */
+
+body {
+    background-color: #f1f5f9;
+}
+
+/* Page Heading */
+
+.transaction-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.transaction-heading h2 {
+    color: #0f172a;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Summary Cards */
+
+.transaction-stat {
+    padding: 24px;
+    border-radius: 16px;
+    color: #ffffff;
+    height: 100%;
+    min-height: 145px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.transaction-stat:hover {
+    transform: translateY(-4px);
+}
+
+.transaction-stat p {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    opacity: 0.95;
+}
+
+.transaction-stat h3 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.transaction-stat small {
+    opacity: 0.85;
+}
+
+.stat-blue {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+}
+
+.stat-red {
+    background: linear-gradient(135deg, #b91c1c, #ef4444);
+}
+
+.stat-purple {
+    background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+}
+
+/* Main Cards */
+
+.transaction-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* Search and Filters */
+
+.transaction-card .form-label {
+    color: #334155;
+    font-size: 14px;
+}
+
+.transaction-card .form-control,
+.transaction-card .form-select {
+    min-height: 44px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.transaction-card .form-control:focus,
+.transaction-card .form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.transaction-card .input-group-text {
+    background: #f8fafc;
+    color: #475569;
+    border-color: #cbd5e1;
+    font-weight: 500;
+}
+
+.transaction-card .btn {
+    border-radius: 8px;
+}
+
+/* Transaction Table */
+
+.transaction-table {
+    margin-bottom: 0;
+}
+
+.transaction-table thead th {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 16px 12px;
+    white-space: nowrap;
+}
+
+.transaction-table tbody td {
+    padding: 17px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.transaction-table tbody tr:hover td {
+    background: #f8fafc;
+}
+
+.expense-amount {
+    color: #dc2626 !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Category Badge */
+
+.transaction-category {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Payment Badge */
+
+.payment-badge {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Empty State */
+
+.transaction-empty {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.transaction-empty h5 {
+    color: #334155;
+    font-weight: 700;
+}
+
+/* Pagination */
+
+.pagination-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 24px;
+}
+
+.pagination-section .btn {
+    min-width: 36px;
+    min-height: 36px;
+    font-weight: 500;
+}
+
+.pagination-section .btn-primary:disabled {
+    opacity: 1;
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+
+    .transaction-heading h2 {
+        font-size: 25px;
+    }
+
+    .transaction-card {
+        padding: 16px;
+    }
+
+    .transaction-stat {
+        padding: 20px;
+        min-height: 120px;
+    }
+
+    .transaction-stat h3 {
+        font-size: 25px;
+    }
+
+    .transaction-table thead th,
+    .transaction-table tbody td {
+        padding: 12px 10px;
+    }
+
+    .pagination-section {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .navbar .container {
+        gap: 12px;
+    }
+}

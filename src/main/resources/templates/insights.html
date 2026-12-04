@@ -1,0 +1,1526 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Financial Insights | FinTrack</title>
+
+    <!-- Bootstrap CSS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Insights CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/insights.css}">
+
+</head>
+
+<body>
+
+<!-- ==========================================
+     NAVIGATION BAR
+=========================================== -->
+
+<nav class="navbar navbar-expand-xl navbar-dark insights-navbar">
+
+    <div class="container-fluid px-3 px-lg-4">
+
+        <a class="navbar-brand brand-container"
+           th:href="@{/}">
+
+            <div class="brand-icon">
+
+                <i class="bi bi-wallet2"></i>
+
+            </div>
+
+            <div>
+
+                <div class="brand-name">
+                    FinTrack
+                </div>
+
+                <div class="brand-tagline">
+                    Financial Clarity. Smarter Decisions.
+                </div>
+
+            </div>
+
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#insightsNavbar"
+                aria-controls="insightsNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="insightsNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-xl-center">
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       th:href="@{/}">
+
+                        Dashboard
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       th:href="@{/transactions}">
+
+                        Transactions
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       th:href="@{/incomes}">
+
+                        Income
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       th:href="@{/budgets}">
+
+                        Budgets
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       th:href="@{/analytics}">
+
+                        Analytics
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       th:href="@{/reports}">
+
+                        Reports
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link active"
+                       aria-current="page"
+                       th:href="@{/insights}">
+
+                        <i class="bi bi-lightbulb"></i>
+
+                        Insights
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+            <div class="navbar-user">
+
+                <span class="user-name">
+
+                    <i class="bi bi-person-circle"></i>
+
+                    <span th:text="${userName}">
+                        User
+                    </span>
+
+                </span>
+
+                <form th:action="@{/logout}"
+                      method="post">
+
+                    <button type="submit"
+                            class="btn logout-button">
+
+                        <i class="bi bi-box-arrow-right"></i>
+
+                        Logout
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ==========================================
+     MAIN CONTENT
+=========================================== -->
+
+<main class="insights-container">
+
+    <!-- PAGE HEADER -->
+
+    <section class="page-header">
+
+        <div>
+
+            <div class="page-eyebrow">
+
+                <i class="bi bi-stars"></i>
+
+                FINANCIAL INTELLIGENCE
+
+            </div>
+
+            <h1>
+                Intelligent Financial Insights
+            </h1>
+
+            <p>
+                Understand your finances, discover spending
+                patterns and make smarter financial decisions.
+            </p>
+
+        </div>
+
+        <a class="btn secondary-button"
+           th:href="@{/analytics(
+                month=${selectedMonth},
+                year=${selectedYear}
+           )}">
+
+            <i class="bi bi-bar-chart-line"></i>
+
+            View Analytics
+
+        </a>
+
+    </section>
+
+
+    <!-- REPORTING PERIOD -->
+
+    <section class="panel period-panel">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+
+                    <i class="bi bi-calendar3"></i>
+
+                    Analysis Period
+
+                </h2>
+
+                <p>
+                    Select the month you want to analyze.
+                </p>
+
+            </div>
+
+            <span class="period-label"
+                  th:text="${monthLabel}">
+
+                November 2026
+
+            </span>
+
+        </div>
+
+        <form th:action="@{/insights}"
+              method="get"
+              class="period-form">
+
+            <div class="filter-field">
+
+                <label for="month">
+                    Month
+                </label>
+
+                <select id="month"
+                        name="month"
+                        class="form-select"
+                        required>
+
+                    <option
+                        th:each="monthOption : ${months}"
+                        th:value="${monthOption.value}"
+                        th:text="${monthOption.getDisplayName(
+                            T(java.time.format.TextStyle).FULL,
+                            T(java.util.Locale).ENGLISH
+                        )}"
+                        th:selected="${monthOption.value == selectedMonth}">
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="filter-field">
+
+                <label for="year">
+                    Year
+                </label>
+
+                <input type="number"
+                       id="year"
+                       name="year"
+                       class="form-control"
+                       min="2000"
+                       max="2100"
+                       th:value="${selectedYear}"
+                       required>
+
+            </div>
+
+            <div class="filter-actions">
+
+                <button type="submit"
+                        class="btn primary-button">
+
+                    <i class="bi bi-lightbulb"></i>
+
+                    Analyze
+
+                </button>
+
+                <a class="btn secondary-button"
+                   th:href="@{/insights}">
+
+                    Reset
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- ======================================
+         FINANCIAL HEALTH SCORE
+    ======================================= -->
+
+    <section class="panel health-panel">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+
+                    <i class="bi bi-heart-pulse"></i>
+
+                    Financial Health Score
+
+                </h2>
+
+                <p>
+                    A rule-based assessment of your recorded
+                    financial performance.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="health-grid">
+
+            <div class="score-area"
+                 th:classappend="${healthScore.status}">
+
+                <div class="score-ring"
+                     th:style="${'--score: ' +
+                        (healthScore.score != null
+                            ? healthScore.score
+                            : 0) + '%;'}">
+
+                    <div class="score-inner">
+
+                        <span class="score-value"
+                              th:text="${healthScore.score != null
+                                ? healthScore.score
+                                : 'N/A'}">
+
+                            95
+
+                        </span>
+
+                        <span class="score-caption"
+                              th:text="${healthScore.score != null
+                                ? 'OUT OF 100'
+                                : 'NO SCORE'}">
+
+                            OUT OF 100
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="health-status"
+                     th:text="${#strings.replace(
+                        healthScore.status,
+                        '_',
+                        ' '
+                     )}">
+
+                    EXCELLENT
+
+                </div>
+
+                <p class="health-description"
+                   th:text="${healthScore.description}">
+
+                    Your financial indicators
+                    are performing well.
+
+                </p>
+
+            </div>
+
+
+            <!-- SCORE BREAKDOWN -->
+
+            <div class="score-breakdown"
+                 th:if="${healthScore.score != null}">
+
+                <h3>
+                    Score Breakdown
+                </h3>
+
+                <!-- Savings Score -->
+
+                <div class="score-component">
+
+                    <div class="component-header">
+
+                        <span>
+
+                            <i class="bi bi-piggy-bank
+                                      text-green"></i>
+
+                            Savings Performance
+
+                        </span>
+
+                        <strong
+                            th:text="${healthScore.savingsScore
+                                + ' / 40'}">
+
+                            40 / 40
+
+                        </strong>
+
+                    </div>
+
+                    <div class="score-progress"
+                         role="progressbar"
+                         aria-label="Savings performance"
+                         aria-valuemin="0"
+                         aria-valuemax="40"
+                         th:attr="aria-valuenow=${healthScore.savingsScore}">
+
+                        <div class="progress-fill savings-fill"
+                             th:style="${'width: ' +
+                                (healthScore.savingsScore
+                                * 100.0 / 40) + '%;'}">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Expense Score -->
+
+                <div class="score-component">
+
+                    <div class="component-header">
+
+                        <span>
+
+                            <i class="bi bi-credit-card
+                                      text-blue"></i>
+
+                            Expense Management
+
+                        </span>
+
+                        <strong
+                            th:text="${healthScore.expenseScore
+                                + ' / 25'}">
+
+                            20 / 25
+
+                        </strong>
+
+                    </div>
+
+                    <div class="score-progress"
+                         role="progressbar"
+                         aria-label="Expense management"
+                         aria-valuemin="0"
+                         aria-valuemax="25"
+                         th:attr="aria-valuenow=${healthScore.expenseScore}">
+
+                        <div class="progress-fill expense-fill"
+                             th:style="${'width: ' +
+                                (healthScore.expenseScore
+                                * 100.0 / 25) + '%;'}">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Budget Score -->
+
+                <div class="score-component">
+
+                    <div class="component-header">
+
+                        <span>
+
+                            <i class="bi bi-shield-check
+                                      text-purple"></i>
+
+                            Budget Discipline
+
+                        </span>
+
+                        <strong
+                            th:text="${healthScore.budgetScore
+                                + ' / 20'}">
+
+                            20 / 20
+
+                        </strong>
+
+                    </div>
+
+                    <div class="score-progress"
+                         role="progressbar"
+                         aria-label="Budget discipline"
+                         aria-valuemin="0"
+                         aria-valuemax="20"
+                         th:attr="aria-valuenow=${healthScore.budgetScore}">
+
+                        <div class="progress-fill budget-fill"
+                             th:style="${'width: ' +
+                                (healthScore.budgetScore
+                                * 100.0 / 20) + '%;'}">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Trend Score -->
+
+                <div class="score-component">
+
+                    <div class="component-header">
+
+                        <span>
+
+                            <i class="bi bi-graph-up
+                                      text-orange"></i>
+
+                            Spending Trend
+
+                        </span>
+
+                        <strong
+                            th:text="${healthScore.trendScore
+                                + ' / 15'}">
+
+                            15 / 15
+
+                        </strong>
+
+                    </div>
+
+                    <div class="score-progress"
+                         role="progressbar"
+                         aria-label="Spending trend"
+                         aria-valuemin="0"
+                         aria-valuemax="15"
+                         th:attr="aria-valuenow=${healthScore.trendScore}">
+
+                        <div class="progress-fill trend-fill"
+                             th:style="${'width: ' +
+                                (healthScore.trendScore
+                                * 100.0 / 15) + '%;'}">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INSUFFICIENT DATA -->
+
+            <div class="empty-score"
+                 th:if="${healthScore.score == null}">
+
+                <i class="bi bi-info-circle"></i>
+
+                <h3>
+                    More Financial Data Required
+                </h3>
+
+                <p>
+                    Add your income and expense records
+                    to calculate a meaningful financial
+                    health score.
+                </p>
+
+                <div class="quick-actions">
+
+                    <a class="btn primary-button"
+                       th:href="@{/incomes/add}">
+
+                        Add Income
+
+                    </a>
+
+                    <a class="btn secondary-button"
+                       th:href="@{/expenses/add}">
+
+                        Add Expense
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="score-disclaimer">
+
+            <i class="bi bi-info-circle"></i>
+
+            <span>
+                The FinTrack score is an informational,
+                rule-based indicator, not an official
+                credit score or professional financial assessment.
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         FINANCIAL OVERVIEW
+    ======================================= -->
+
+    <section class="overview-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+                    Monthly Financial Overview
+                </h2>
+
+                <p>
+                    Key indicators for the selected period.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="metrics-grid">
+
+            <!-- INCOME -->
+
+            <article class="metric-card">
+
+                <div class="metric-icon income-icon">
+
+                    <i class="bi bi-arrow-down-left"></i>
+
+                </div>
+
+                <span class="metric-label">
+                    Total Income
+                </span>
+
+                <strong class="metric-value text-green"
+                        th:text="${'₹' +
+                            #numbers.formatDecimal(
+                                financialInsights.totalIncome,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT'
+                            )}">
+
+                    ₹50,000.00
+
+                </strong>
+
+                <span class="metric-note">
+                    Recorded monthly income
+                </span>
+
+            </article>
+
+
+            <!-- EXPENSES -->
+
+            <article class="metric-card">
+
+                <div class="metric-icon expense-icon">
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </div>
+
+                <span class="metric-label">
+                    Total Expenses
+                </span>
+
+                <strong class="metric-value text-red"
+                        th:text="${'₹' +
+                            #numbers.formatDecimal(
+                                financialInsights.totalExpenses,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT'
+                            )}">
+
+                    ₹35,000.00
+
+                </strong>
+
+                <span class="metric-note">
+                    Recorded monthly spending
+                </span>
+
+            </article>
+
+
+            <!-- SAVINGS -->
+
+            <article class="metric-card">
+
+                <div class="metric-icon savings-icon">
+
+                    <i class="bi bi-piggy-bank"></i>
+
+                </div>
+
+                <span class="metric-label">
+                    Net Savings
+                </span>
+
+                <strong class="metric-value"
+                        th:classappend="${financialInsights.netSavings.signum() >= 0
+                            ? 'text-green'
+                            : 'text-red'}"
+                        th:text="${'₹' +
+                            #numbers.formatDecimal(
+                                financialInsights.netSavings,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT'
+                            )}">
+
+                    ₹15,000.00
+
+                </strong>
+
+                <span class="metric-note">
+                    Income minus expenses
+                </span>
+
+            </article>
+
+
+            <!-- SAVINGS RATE -->
+
+            <article class="metric-card">
+
+                <div class="metric-icon rate-icon">
+
+                    <i class="bi bi-percent"></i>
+
+                </div>
+
+                <span class="metric-label">
+                    Savings Rate
+                </span>
+
+                <strong class="metric-value"
+                        th:classappend="${financialInsights.savingsRate.signum() >= 0
+                            ? 'text-purple'
+                            : 'text-red'}"
+                        th:text="${financialInsights.totalIncome.signum() > 0
+                            ? #numbers.formatDecimal(
+                                financialInsights.savingsRate,
+                                1,
+                                2
+                              ) + '%'
+                            : 'N/A'}">
+
+                    30.00%
+
+                </strong>
+
+                <span class="metric-note">
+                    Savings as a share of income
+                </span>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         MONTHLY COMPARISON
+    ======================================= -->
+
+    <section class="panel comparison-panel">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+
+                    <i class="bi bi-graph-up-arrow"></i>
+
+                    Month-over-Month Comparison
+
+                </h2>
+
+                <p>
+                    Compare the selected month with
+                    the previous month.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table comparison-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">
+                            Financial Indicator
+                        </th>
+
+                        <th scope="col"
+                            th:text="${comparison.previousMonth}">
+
+                            October 2026
+
+                        </th>
+
+                        <th scope="col"
+                            th:text="${comparison.currentMonth}">
+
+                            November 2026
+
+                        </th>
+
+                        <th scope="col">
+                            Change
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <!-- Income Comparison -->
+
+                    <tr>
+
+                        <th scope="row">
+
+                            <i class="bi bi-cash-stack
+                                      text-green"></i>
+
+                            Income
+
+                        </th>
+
+                        <td th:text="${'₹' +
+                            #numbers.formatDecimal(
+                                comparison.previousIncome,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT'
+                            )}">
+
+                            ₹45,000.00
+
+                        </td>
+
+                        <td th:text="${'₹' +
+                            #numbers.formatDecimal(
+                                comparison.currentIncome,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT'
+                            )}">
+
+                            ₹50,000.00
+
+                        </td>
+
+                        <td>
+
+                            <span class="change-value"
+                                  th:if="${comparison.incomeChangePercentage != null}"
+                                  th:classappend="${comparison.incomeChangePercentage.signum() > 0
+                                    ? 'change-positive'
+                                    : (comparison.incomeChangePercentage.signum() < 0
+                                        ? 'change-negative'
+                                        : 'change-neutral')}"
+                                  th:text="${(comparison.incomeChangePercentage.signum() > 0
+                                    ? '+'
+                                    : '') +
+                                    #numbers.formatDecimal(
+                                        comparison.incomeChangePercentage,
+                                        1,
+                                        2
+                                    ) + '%'}">
+
+                                +11.11%
+
+                            </span>
+
+                            <span class="change-neutral"
+                                  th:if="${comparison.incomeChangePercentage == null}">
+
+                                N/A
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- Expense Comparison -->
+
+                    <tr>
+
+                        <th scope="row">
+
+                            <i class="bi bi-credit-card
+                                      text-red"></i>
+
+                            Expenses
+
+                        </th>
+
+                        <td th:text="${'₹' +
+                            #numbers.formatDecimal(
+                                comparison.previousExpenses,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT'
+                            )}">
+
+                            ₹40,000.00
+
+                        </td>
+
+                        <td th:text="${'₹' +
+                            #numbers.formatDecimal(
+                                comparison.currentExpenses,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT'
+                            )}">
+
+                            ₹35,000.00
+
+                        </td>
+
+                        <td>
+
+                            <span class="change-value"
+                                  th:if="${comparison.expenseChangePercentage != null}"
+                                  th:classappend="${comparison.expenseChangePercentage.signum() < 0
+                                    ? 'change-positive'
+                                    : (comparison.expenseChangePercentage.signum() > 0
+                                        ? 'change-negative'
+                                        : 'change-neutral')}"
+                                  th:text="${(comparison.expenseChangePercentage.signum() > 0
+                                    ? '+'
+                                    : '') +
+                                    #numbers.formatDecimal(
+                                        comparison.expenseChangePercentage,
+                                        1,
+                                        2
+                                    ) + '%'}">
+
+                                -12.50%
+
+                            </span>
+
+                            <span class="change-neutral"
+                                  th:if="${comparison.expenseChangePercentage == null}">
+
+                                N/A
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- Savings Comparison -->
+
+                    <tr>
+
+                        <th scope="row">
+
+                            <i class="bi bi-piggy-bank
+                                      text-blue"></i>
+
+                            Net Savings
+
+                        </th>
+
+                        <td th:text="${'₹' +
+                            #numbers.formatDecimal(
+                                comparison.previousSavings,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT'
+                            )}">
+
+                            ₹5,000.00
+
+                        </td>
+
+                        <td th:text="${'₹' +
+                            #numbers.formatDecimal(
+                                comparison.currentSavings,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT'
+                            )}">
+
+                            ₹15,000.00
+
+                        </td>
+
+                        <td>
+
+                            <span class="change-value"
+                                  th:if="${comparison.savingsChangePercentage != null}"
+                                  th:classappend="${comparison.savingsChangePercentage.signum() > 0
+                                    ? 'change-positive'
+                                    : (comparison.savingsChangePercentage.signum() < 0
+                                        ? 'change-negative'
+                                        : 'change-neutral')}"
+                                  th:text="${(comparison.savingsChangePercentage.signum() > 0
+                                    ? '+'
+                                    : '') +
+                                    #numbers.formatDecimal(
+                                        comparison.savingsChangePercentage,
+                                        1,
+                                        2
+                                    ) + '%'}">
+
+                                +200.00%
+
+                            </span>
+
+                            <span class="change-neutral"
+                                  th:if="${comparison.savingsChangePercentage == null}">
+
+                                N/A
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="comparison-note">
+
+            <i class="bi bi-info-circle"></i>
+
+            Percentage change is unavailable when the
+            previous value is zero or negative. Incomplete
+            monthly records may affect comparisons.
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         HIGHEST SPENDING CATEGORY
+    ======================================= -->
+
+    <section class="panel category-panel">
+
+        <div class="category-content">
+
+            <div class="category-icon">
+
+                <i class="bi bi-pie-chart"></i>
+
+            </div>
+
+            <div class="category-details">
+
+                <span class="metric-label">
+                    Highest Spending Category
+                </span>
+
+                <h2 th:text="${financialInsights.highestCategoryAmount.signum() > 0
+                    ? financialInsights.highestSpendingCategory
+                    : 'No expense data'}">
+
+                    Food
+
+                </h2>
+
+                <p>
+                    Largest recorded spending category
+                    for this month.
+                </p>
+
+            </div>
+
+            <strong class="category-amount"
+                    th:text="${'₹' +
+                        #numbers.formatDecimal(
+                            financialInsights.highestCategoryAmount,
+                            1,
+                            'COMMA',
+                            2,
+                            'POINT'
+                        )}">
+
+                ₹12,000.00
+
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         INSIGHT SUMMARY
+    ======================================= -->
+
+    <section class="insight-summary-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+                    Insights Overview
+                </h2>
+
+                <p>
+                    Automatically generated financial observations.
+                </p>
+
+            </div>
+
+            <span class="period-label"
+                  th:text="${financialInsights.totalInsights
+                    + ' Insights'}">
+
+                8 Insights
+
+            </span>
+
+        </div>
+
+        <div class="metrics-grid">
+
+            <article class="summary-card summary-critical">
+
+                <i class="bi bi-exclamation-octagon"></i>
+
+                <div>
+
+                    <strong th:text="${financialInsights.criticalInsights}">
+                        0
+                    </strong>
+
+                    <span>Critical</span>
+
+                </div>
+
+            </article>
+
+            <article class="summary-card summary-warning">
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                <div>
+
+                    <strong th:text="${financialInsights.warningInsights}">
+                        1
+                    </strong>
+
+                    <span>Warnings</span>
+
+                </div>
+
+            </article>
+
+            <article class="summary-card summary-success">
+
+                <i class="bi bi-check-circle"></i>
+
+                <div>
+
+                    <strong th:text="${financialInsights.positiveInsights}">
+                        4
+                    </strong>
+
+                    <span>Positive</span>
+
+                </div>
+
+            </article>
+
+            <article class="summary-card summary-info">
+
+                <i class="bi bi-info-circle"></i>
+
+                <div>
+
+                    <strong th:text="${financialInsights.informationalInsights}">
+                        3
+                    </strong>
+
+                    <span>Informational</span>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         PERSONALIZED RECOMMENDATIONS
+    ======================================= -->
+
+    <section class="recommendations-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+
+                    <i class="bi bi-lightbulb"></i>
+
+                    Personalized Recommendations
+
+                </h2>
+
+                <p>
+                    Prioritized insights based on your
+                    recorded income, expenses and budgets.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="recommendations-grid">
+
+            <article class="insight-card"
+                     th:each="insight : ${insights}"
+                     th:classappend="${insight.severity}">
+
+                <div class="insight-card-header">
+
+                    <div class="insight-icon"
+                         th:switch="${insight.severity}">
+
+                        <i th:case="'CRITICAL'"
+                           class="bi bi-exclamation-octagon"></i>
+
+                        <i th:case="'WARNING'"
+                           class="bi bi-exclamation-triangle"></i>
+
+                        <i th:case="'SUCCESS'"
+                           class="bi bi-check-circle"></i>
+
+                        <i th:case="*"
+                           class="bi bi-info-circle"></i>
+
+                    </div>
+
+                    <div class="insight-heading">
+
+                        <span class="insight-severity"
+                              th:text="${insight.severity}">
+
+                            SUCCESS
+
+                        </span>
+
+                        <h3 th:text="${insight.title}">
+
+                            Excellent Savings Performance
+
+                        </h3>
+
+                    </div>
+
+                    <span class="insight-category"
+                          th:text="${insight.category}">
+
+                        SAVINGS
+
+                    </span>
+
+                </div>
+
+                <p class="insight-message"
+                   th:text="${insight.message}">
+
+                    Your recorded savings rate is 30%.
+
+                </p>
+
+                <div class="recommendation-box">
+
+                    <div class="recommendation-label">
+
+                        <i class="bi bi-lightbulb"></i>
+
+                        Recommended Action
+
+                    </div>
+
+                    <p th:text="${insight.recommendation}">
+
+                        Maintain consistent savings habits.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="panel empty-state"
+             th:if="${#lists.isEmpty(insights)}">
+
+            <i class="bi bi-lightbulb"></i>
+
+            <h3>
+                No Insights Available
+            </h3>
+
+            <p>
+                Add financial records to generate
+                personalized insights.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         QUICK ACTIONS
+    ======================================= -->
+
+    <section class="panel quick-action-panel">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+                    Take the Next Step
+                </h2>
+
+                <p>
+                    Turn your financial insights into action.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="quick-actions">
+
+            <a class="btn primary-button"
+               th:href="@{/expenses/add}">
+
+                <i class="bi bi-plus-circle"></i>
+
+                Add Expense
+
+            </a>
+
+            <a class="btn secondary-button"
+               th:href="@{/incomes/add}">
+
+                <i class="bi bi-cash-stack"></i>
+
+                Add Income
+
+            </a>
+
+            <a class="btn secondary-button"
+               th:href="@{/budgets(
+                    month=${selectedMonth},
+                    year=${selectedYear}
+               )}">
+
+                <i class="bi bi-shield-check"></i>
+
+                Manage Budgets
+
+            </a>
+
+            <a class="btn secondary-button"
+               th:href="@{/reports(
+                    month=${selectedMonth},
+                    year=${selectedYear}
+               )}">
+
+                <i class="bi bi-file-earmark-text"></i>
+
+                View Reports
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ==========================================
+     FOOTER
+=========================================== -->
+
+<footer class="insights-footer">
+
+    <strong>FinTrack</strong>
+
+    <p>
+        Financial Clarity. Smarter Decisions.
+    </p>
+
+    <span>
+        Intelligent Personal Finance Platform
+    </span>
+
+</footer>
+
+
+<!-- Bootstrap JavaScript -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+
+</html>

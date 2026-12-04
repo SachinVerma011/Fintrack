@@ -1,0 +1,193 @@
+
+.analytics-heading h2 {
+    font-size: 30px;
+    color: #0f172a;
+}
+
+.analytics-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.analytics-stat {
+    padding: 24px;
+    border-radius: 16px;
+    height: 100%;
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.analytics-stat:hover {
+    transform: translateY(-4px);
+}
+
+.analytics-stat p {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.analytics-stat h3 {
+    font-size: 28px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    margin-bottom: 8px;
+}
+
+.analytics-stat small {
+    opacity: 0.9;
+}
+
+.stat-green {
+    background: linear-gradient(135deg, #15803d, #16a34a);
+}
+
+.stat-red {
+    background: linear-gradient(135deg, #b91c1c, #ef4444);
+}
+
+.stat-blue {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+}
+
+.stat-purple {
+    background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+}
+
+/* Chart Layout */
+
+.chart-container {
+    position: relative;
+    height: 320px;
+    width: 100%;
+}
+
+.chart-large {
+    height: 360px;
+}
+
+.empty-chart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    background: #f8fafc;
+    border-radius: 12px;
+    color: #64748b;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Financial Insights */
+
+.insight-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px;
+    height: 100%;
+    border-left: 4px solid #2563eb;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.insight-card h4 {
+    color: #0f172a;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Financial Status */
+
+.health-status {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 9px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.health-status.HEALTHY {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.health-status.MODERATE {
+    color: #1e40af;
+    background: #dbeafe;
+}
+
+.health-status.NEEDS_ATTENTION,
+.health-status.NO_INCOME {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.health-status.DEFICIT {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.health-status.NO_DATA {
+    color: #475569;
+    background: #e2e8f0;
+}
+
+/* Budget Analytics */
+
+.budget-analysis-row {
+    padding: 18px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.budget-analysis-row:last-child {
+    border-bottom: none;
+}
+
+/* Report Table */
+
+.analytics-card .table thead th {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.analytics-card .table td {
+    padding: 14px 10px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .analytics-card {
+        padding: 16px;
+    }
+
+    .analytics-stat {
+        padding: 18px;
+    }
+
+    .analytics-stat h3 {
+        font-size: 24px;
+    }
+
+    .chart-container {
+        height: 270px;
+    }
+
+    .chart-large {
+        height: 300px;
+    }
+
+    .analytics-heading h2 {
+        font-size: 25px;
+    }
+
+    .insight-card {
+        padding: 18px;
+    }
+}

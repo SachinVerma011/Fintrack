@@ -1,0 +1,101 @@
+
+.budget-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    height: 100%;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease;
+}
+
+.budget-card:hover {
+    transform: translateY(-3px);
+}
+
+.budget-progress {
+    height: 13px;
+    border-radius: 20px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.budget-progress .progress-bar {
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.progress-bar.SAFE {
+    background: #16a34a;
+}
+
+.progress-bar.WARNING {
+    background: #f59e0b;
+}
+
+.progress-bar.LIMIT_REACHED {
+    background: #ea580c;
+}
+
+.progress-bar.EXCEEDED {
+    background: #dc2626;
+}
+
+.budget-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.budget-status.SAFE {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.budget-status.WARNING {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.budget-status.LIMIT_REACHED {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.budget-status.EXCEEDED {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.budget-info {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    padding: 16px;
+    color: #1e40af;
+    font-size: 14px;
+}
+
+.budget-dashboard-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 768px) {
+
+    .budget-card {
+        padding: 18px;
+    }
+
+    .budget-dashboard-card {
+        padding: 18px;
+    }
+
+    .budget-status {
+        font-size: 10px;
+    }
+}

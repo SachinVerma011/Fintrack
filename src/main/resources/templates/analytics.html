@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>FinTrack | Financial Analytics</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/income.css}">
+    <link rel="stylesheet" th:href="@{/css/budget.css}">
+    <link rel="stylesheet" th:href="@{/css/analytics.css}">
+
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav class="navbar navbar-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" th:href="@{/}">
+            FinTrack
+        </a>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+
+            <a th:href="@{/}" class="btn btn-outline-light">
+                Dashboard
+            </a>
+
+            <a th:href="@{/transactions}" class="btn btn-outline-light">
+                Transactions
+            </a>
+
+            <a th:href="@{/incomes}" class="btn btn-outline-light">
+                Income
+            </a>
+
+            <a th:href="@{/budgets}" class="btn btn-outline-light">
+                Budgets
+            </a>
+
+            <a th:href="@{/analytics}" class="btn btn-light">
+                Analytics
+            </a>
+
+            <a th:href="@{/reports}" class="btn btn-outline-light">
+                Reports
+            </a>
+
+            <form th:action="@{/logout}" method="post" class="m-0">
+
+                <button type="submit" class="btn btn-outline-light">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container py-4">
+
+    <!-- Heading -->
+
+    <div class="d-flex flex-wrap justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                Advanced Financial Analytics
+            </h2>
+
+            <p class="text-muted mb-0">
+                Analyze your financial performance and spending patterns.
+            </p>
+
+        </div>
+
+        <a th:href="@{/reports(month=${selectedMonth},year=${selectedYear})}"
+           class="btn btn-primary">
+
+            View Reports
+
+        </a>
+
+    </div>
+
+    <!-- Monthly Filter -->
+
+    <div class="card dashboard-card mb-4">
+
+        <div class="card-body p-4">
+
+            <form th:action="@{/analytics}" method="get">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-4">
+
+                        <label for="month" class="form-label fw-semibold">
+                            Select Month
+                        </label>
+
+                        <select name="month" id="month" class="form-select">
+
+                            <option th:each="m : ${#numbers.sequence(1,12)}"
+                                    th:value="${m}"
+                                    th:text="${#strings.arraySplit(
+                                        'January,February,March,April,May,June,July,August,September,October,November,December',
+                                        ',')[m - 1]}"
+                                    th:selected="${m == selectedMonth}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label for="year" class="form-label fw-semibold">
+                            Select Year
+                        </label>
+
+                        <input type="number"
+                               name="year"
+                               id="year"
+                               min="2000"
+                               max="2100"
+                               th:value="${selectedYear}"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Apply Filter
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Monthly Summary -->
+
+    <h5 class="fw-bold mb-3"
+        th:text="|Financial Overview — ${monthLabel}|">
+    </h5>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-sm-6 col-xl-3">
+
+            <div class="income-summary income-green">
+
+                <p>Monthly Income</p>
+
+                <h3 th:text="|₹${analytics.totalIncome()}|">₹0</h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+
+            <div class="income-summary income-red">
+
+                <p>Monthly Expenses</p>
+
+                <h3 th:text="|₹${analytics.totalExpenses()}|">₹0</h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+
+            <div class="income-summary"
+                 th:classappend="${analytics.netSavings().signum() < 0
+                     ? 'income-red' : 'income-blue'}">
+
+                <p>Net Savings</p>
+
+                <h3 th:text="|₹${analytics.netSavings()}|">₹0</h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+
+            <div class="income-summary income-purple">
+
+                <p>Savings Rate</p>
+
+                <h3 th:text="${analytics.totalIncome().signum() == 0
+                    ? 'N/A' : analytics.savingsRate() + '%'}">
+
+                    0%
+
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Financial Health Status -->
+
+    <div class="card dashboard-card mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">Financial Health Status</h4>
+
+            <div th:switch="${analytics.financialStatus()}">
+
+                <div th:case="'HEALTHY'"
+                     class="alert alert-success mb-0">
+
+                    <strong>Healthy:</strong>
+                    Your savings rate is at least 20%.
+
+                </div>
+
+                <div th:case="'MODERATE'"
+                     class="alert alert-info mb-0">
+
+                    <strong>Moderate:</strong>
+                    Your savings rate is between 10% and 20%.
+
+                </div>
+
+                <div th:case="'NEEDS_ATTENTION'"
+                     class="alert alert-warning mb-0">
+
+                    <strong>Needs Attention:</strong>
+                    Consider reducing unnecessary expenses.
+
+                </div>
+
+                <div th:case="'DEFICIT'"
+                     class="alert alert-danger mb-0">
+
+                    <strong>Deficit:</strong>
+                    Your expenses exceed your income.
+
+                </div>
+
+                <div th:case="'NO_INCOME'"
+                     class="alert alert-warning mb-0">
+
+                    <strong>No Income:</strong>
+                    Expenses are recorded but no income is available.
+
+                </div>
+
+                <div th:case="'NO_DATA'"
+                     class="alert alert-secondary mb-0">
+
+                    No financial data available for this month.
+
+                </div>
+
+                <div th:case="*"
+                     class="alert alert-secondary mb-0">
+
+                    Financial status unavailable.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Income vs Expenses Chart -->
+
+    <div class="card dashboard-card mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-1">Income vs Expenses</h4>
+
+            <p class="text-muted mb-4">
+                Six-month financial comparison
+            </p>
+
+            <div class="chart-container chart-large"
+                 style="position: relative; height: 360px;">
+
+                <canvas id="incomeExpenseChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Expense and Income Breakdown -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-6">
+
+            <div class="card dashboard-card h-100">
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-1">Expense Breakdown</h4>
+
+                    <p class="text-muted mb-4">
+                        Category-wise spending distribution
+                    </p>
+
+                    <div th:if="${!analytics.categoryExpenses().isEmpty()}"
+                         class="chart-container"
+                         style="position: relative; height: 320px;">
+
+                        <canvas id="expenseChart"></canvas>
+
+                    </div>
+
+                    <div th:if="${analytics.categoryExpenses().isEmpty()}"
+                         class="text-center text-muted py-5">
+
+                        No expense data for this month.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="card dashboard-card h-100">
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-1">Income Breakdown</h4>
+
+                    <p class="text-muted mb-4">
+                        Category-wise income distribution
+                    </p>
+
+                    <div th:if="${!analytics.incomeSources().isEmpty()}"
+                         class="chart-container"
+                         style="position: relative; height: 320px;">
+
+                        <canvas id="incomeChart"></canvas>
+
+                    </div>
+
+                    <div th:if="${analytics.incomeSources().isEmpty()}"
+                         class="text-center text-muted py-5">
+
+                        No income data for this month.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Savings Trend -->
+
+    <div class="card dashboard-card mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-1">Savings Trend</h4>
+
+            <p class="text-muted mb-4">
+                Track your savings over the last six months.
+            </p>
+
+            <div class="chart-container chart-large"
+                 style="position: relative; height: 360px;">
+
+                <canvas id="savingsChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Financial Insights -->
+
+    <h4 class="fw-bold mb-3">Financial Insights</h4>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="financial-card h-100">
+
+                <p class="text-muted">Average Daily Spending</p>
+
+                <h4 class="text-danger"
+                    th:text="|₹${analytics.averageDailySpending()}|">
+                    ₹0
+                </h4>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="financial-card h-100">
+
+                <p class="text-muted">Highest Spending Category</p>
+
+                <h4 th:text="${analytics.highestSpendingCategory()}">
+                    No Data
+                </h4>
+
+                <span class="text-danger fw-semibold"
+                      th:text="|₹${analytics.highestCategoryAmount()}|">
+                    ₹0
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="financial-card h-100">
+
+                <p class="text-muted">Expense Transactions</p>
+
+                <h4 th:text="${analytics.expenseCount()}">0</h4>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="financial-card h-100">
+
+                <p class="text-muted">Income Transactions</p>
+
+                <h4 th:text="${analytics.incomeCount()}">0</h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Overall Budget Performance -->
+
+    <div class="budget-dashboard-card mb-4">
+
+        <div class="d-flex flex-wrap justify-content-between
+                    align-items-center gap-3 mb-4">
+
+            <div>
+
+                <h4 class="fw-bold mb-1">Overall Budget Performance</h4>
+
+                <p class="text-muted mb-0" th:text="${monthLabel}"></p>
+
+            </div>
+
+            <a th:href="@{/budgets(month=${selectedMonth},year=${selectedYear})}"
+               class="btn btn-outline-primary">
+
+                Manage Budgets
+
+            </a>
+
+        </div>
+
+        <div th:if="${overallBudget == null}">
+
+            <p class="text-muted mb-0">
+                No overall budget available for the selected month.
+            </p>
+
+        </div>
+
+        <div th:if="${overallBudget != null}">
+
+            <div class="row g-3 mb-3">
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">Budget Amount</p>
+
+                    <h4 th:text="|₹${overallBudget.budgetAmount()}|"></h4>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">Amount Spent</p>
+
+                    <h4 class="text-danger"
+                        th:text="|₹${overallBudget.spentAmount()}|"></h4>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">Remaining Budget</p>
+
+                    <h4 th:classappend="${overallBudget.remainingAmount().signum() < 0
+                            ? 'text-danger' : 'text-success'}"
+                        th:text="|₹${overallBudget.remainingAmount()}|"></h4>
+
+                </div>
+
+            </div>
+
+            <div class="progress budget-progress mb-3">
+
+                <div class="progress-bar"
+                     th:classappend="${overallBudget.status()}"
+                     th:style="|width: ${overallBudget.progressPercentage()}%|">
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-between">
+
+                <span th:text="|${overallBudget.utilization()}% utilized|">
+                </span>
+
+                <span class="budget-status"
+                      th:classappend="${overallBudget.status()}"
+                      th:text="${overallBudget.status()}">
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Category Budget Performance -->
+
+    <div class="budget-dashboard-card mb-4">
+
+        <h4 class="fw-bold mb-4">Category Budget Performance</h4>
+
+        <div th:if="${#lists.isEmpty(categoryBudgets)}"
+             class="text-muted">
+
+            No category budgets available.
+
+        </div>
+
+        <div th:each="budget : ${categoryBudgets}"
+             class="border-bottom pb-3 mb-3">
+
+            <div class="d-flex flex-wrap justify-content-between
+                        align-items-center gap-2 mb-2">
+
+                <strong th:text="${budget.category()}"></strong>
+
+                <span th:text="|₹${budget.spentAmount()} / ₹${budget.budgetAmount()}|">
+                </span>
+
+            </div>
+
+            <div class="progress budget-progress mb-2">
+
+                <div class="progress-bar"
+                     th:classappend="${budget.status()}"
+                     th:style="|width: ${budget.progressPercentage()}%|">
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-between">
+
+                <small th:text="|${budget.utilization()}% utilized|"></small>
+
+                <span class="budget-status"
+                      th:classappend="${budget.status()}"
+                      th:text="${budget.status()}">
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Six Month Financial Report -->
+
+    <div class="card dashboard-card mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">Six-Month Financial Report</h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                    <tr>
+                        <th>Month</th>
+                        <th>Income</th>
+                        <th>Expenses</th>
+                        <th>Savings</th>
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="trend : ${analytics.monthlyTrends()}">
+
+                        <td th:text="${trend.month()}"></td>
+
+                        <td class="text-success fw-semibold"
+                            th:text="|₹${trend.income()}|"></td>
+
+                        <td class="text-danger fw-semibold"
+                            th:text="|₹${trend.expenses()}|"></td>
+
+                        <td class="fw-semibold"
+                            th:classappend="${trend.savings().signum() < 0
+                                ? 'text-danger' : 'text-success'}"
+                            th:text="|₹${trend.savings()}|"></td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         FINANCIAL REPORTS AND EXPORT
+    =========================================== -->
+
+    <div class="card dashboard-card mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex flex-wrap justify-content-between
+                        align-items-center gap-3">
+
+                <div>
+
+                    <h4 class="fw-bold mb-2">
+                        Financial Reports &amp; Export
+                    </h4>
+
+                    <p class="text-muted mb-2">
+
+                        Generate professional monthly financial reports
+                        and export your income, expenses, budgets
+                        and financial summaries.
+
+                    </p>
+
+                    <p class="fw-semibold mb-3"
+                       th:text="|Reporting Period: ${monthLabel}|">
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <span class="badge text-bg-danger">
+                            PDF Reports
+                        </span>
+
+                        <span class="badge text-bg-success">
+                            CSV Exports
+                        </span>
+
+                        <span class="badge text-bg-primary">
+                            Monthly Reports
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <a th:href="@{/reports/pdf(month=${selectedMonth},year=${selectedYear})}"
+                       class="btn btn-outline-danger">
+
+                        Download PDF
+
+                    </a>
+
+                    <a th:href="@{/reports(month=${selectedMonth},year=${selectedYear})}"
+                       class="btn btn-primary">
+
+                        View Reports
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     FINTRACK FOOTER
+=========================================== -->
+
+<footer class="text-center text-muted py-4">
+
+    <div class="fw-bold mb-1">
+
+        FinTrack | Intelligent Personal Finance Platform
+
+    </div>
+
+    <div class="small">
+
+        Financial Clarity. Smarter Decisions.
+
+    </div>
+
+</footer>
+
+<!-- Chart.js Library -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<!-- Backend Analytics Data -->
+
+<script th:inline="javascript">
+
+    window.finTrackAnalytics = {
+
+        trendLabels: /*[[${trendLabels}]]*/ [],
+
+        incomeTrend: /*[[${incomeTrend}]]*/ [],
+
+        expenseTrend: /*[[${expenseTrend}]]*/ [],
+
+        savingsTrend: /*[[${savingsTrend}]]*/ [],
+
+        expenseLabels: /*[[${expenseLabels}]]*/ [],
+
+        expenseValues: /*[[${expenseValues}]]*/ [],
+
+        incomeLabels: /*[[${incomeLabels}]]*/ [],
+
+        incomeValues: /*[[${incomeValues}]]*/ []
+
+    };
+
+</script>
+
+<!-- Analytics JavaScript -->
+
+<script th:src="@{/js/analytics.js}"></script>
+
+</body>
+
+</html>

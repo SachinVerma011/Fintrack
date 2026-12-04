@@ -1,0 +1,1243 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>FinTrack | Financial Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/css/dashboard.css}">
+    
+    <th:block th:replace="~{fragments/theme :: themeAssets}"></th:block>
+
+</head>
+
+<body>
+
+<!-- ==========================================
+     MOBILE HEADER
+=========================================== -->
+
+<header class="mobile-header">
+
+    <a class="brand-name" th:href="@{/}">
+        FinTrack
+    </a>
+
+    <button class="btn mobile-menu-button"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#dashboardSidebar"
+            aria-controls="dashboardSidebar"
+            aria-label="Open navigation">
+
+        <i class="bi bi-list"></i>
+
+    </button>
+
+</header>
+
+<!-- ==========================================
+     SIDEBAR NAVIGATION
+=========================================== -->
+
+<aside class="offcanvas-lg offcanvas-start sidebar"
+       tabindex="-1"
+       id="dashboardSidebar"
+       aria-labelledby="sidebarTitle">
+
+    <div class="sidebar-inner">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-icon">
+                <i class="bi bi-wallet2"></i>
+            </div>
+
+            <div>
+
+                <a class="brand-name"
+                   id="sidebarTitle"
+                   th:href="@{/}">
+                    FinTrack
+                </a>
+
+                <div class="brand-subtitle">
+                    Personal Finance Platform
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="btn-close btn-close-white d-lg-none ms-auto"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#dashboardSidebar"
+                    aria-label="Close navigation">
+            </button>
+
+        </div>
+
+        <div class="navigation-label">
+            WORKSPACE
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a th:href="@{/}"
+               class="sidebar-link active"
+               aria-current="page">
+
+                <i class="bi bi-grid-1x2"></i>
+                Dashboard
+
+            </a>
+
+            <a th:href="@{/transactions}"
+               class="sidebar-link">
+
+                <i class="bi bi-arrow-left-right"></i>
+                Transactions
+
+            </a>
+
+            <a th:href="@{/incomes}"
+               class="sidebar-link">
+
+                <i class="bi bi-cash-stack"></i>
+                Income
+
+            </a>
+
+            <a th:href="@{/budgets}"
+               class="sidebar-link">
+
+                <i class="bi bi-shield-check"></i>
+                Budgets
+
+            </a>
+
+            <div class="navigation-label mt-4">
+                FINANCIAL INTELLIGENCE
+            </div>
+
+            <a th:href="@{/analytics}"
+               class="sidebar-link">
+
+                <i class="bi bi-bar-chart-line"></i>
+                Analytics
+
+            </a>
+
+            <a th:href="@{/reports}"
+               class="sidebar-link">
+
+                <i class="bi bi-file-earmark-text"></i>
+                Reports
+
+            </a>
+
+            <a th:href="@{/insights}"
+               class="sidebar-link insights-link">
+
+                <i class="bi bi-lightbulb"></i>
+                Smart Insights
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-profile">
+
+                <div class="profile-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div class="profile-details">
+
+                    <strong th:text="${userName}">
+                        User
+                    </strong>
+
+                    <small>Personal account</small>
+
+                </div>
+
+            </div>
+
+            <form th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="logout-button">
+
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+
+                </button>
+
+            </form>
+
+            <div class="sidebar-tagline">
+                Financial Clarity. Smarter Decisions.
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+<!-- ==========================================
+     MAIN DASHBOARD
+=========================================== -->
+
+<main class="dashboard-main">
+
+    <!-- HEADER -->
+
+    <header class="dashboard-header">
+
+        <div>
+
+            <div class="eyebrow">
+                PERSONAL FINANCE WORKSPACE
+            </div>
+
+            <h1>
+                Welcome,
+                <span th:text="${userName}">User</span>!
+            </h1>
+
+            <p>
+                Monitor your finances and make smarter decisions.
+            </p>
+
+        </div>
+
+        <div class="header-actions">
+
+            <a th:href="@{/expenses/add}"
+               class="btn action-button secondary-button">
+
+                <i class="bi bi-plus-circle"></i>
+                Add Expense
+
+            </a>
+
+            <a th:href="@{/incomes/add}"
+               class="btn action-button primary-button">
+
+                <i class="bi bi-plus-lg"></i>
+                Add Income
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- ======================================
+         FINANCIAL KPI CARDS
+    ======================================= -->
+
+    <section>
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Financial Overview</h2>
+                <p>Your recorded lifetime financial performance.</p>
+            </div>
+
+            <span class="period-label">
+                <i class="bi bi-calendar3"></i>
+                All Time
+            </span>
+
+        </div>
+
+        <div class="kpi-grid">
+
+            <article class="kpi-card">
+
+                <div class="kpi-top">
+
+                    <div class="metric-icon green-icon">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+
+                    <i class="bi bi-arrow-down-left text-green"></i>
+
+                </div>
+
+                <span class="metric-label">
+                    Total Income
+                </span>
+
+                <strong class="metric-value text-green"
+                        th:text="${'₹' + #numbers.formatDecimal(totalIncome,1,'COMMA',2,'POINT')}">
+                    ₹0.00
+                </strong>
+
+                <small>
+                    Total recorded earnings
+                </small>
+
+            </article>
+
+            <article class="kpi-card">
+
+                <div class="kpi-top">
+
+                    <div class="metric-icon red-icon">
+                        <i class="bi bi-credit-card"></i>
+                    </div>
+
+                    <i class="bi bi-arrow-up-right text-red"></i>
+
+                </div>
+
+                <span class="metric-label">
+                    Total Expenses
+                </span>
+
+                <strong class="metric-value text-red"
+                        th:text="${'₹' + #numbers.formatDecimal(totalExpenses,1,'COMMA',2,'POINT')}">
+                    ₹0.00
+                </strong>
+
+                <small>
+                    Total recorded spending
+                </small>
+
+            </article>
+
+            <article class="kpi-card">
+
+                <div class="kpi-top">
+
+                    <div class="metric-icon blue-icon">
+                        <i class="bi bi-piggy-bank"></i>
+                    </div>
+
+                </div>
+
+                <span class="metric-label">
+                    Net Savings
+                </span>
+
+                <strong class="metric-value"
+                        th:classappend="${netSavings.signum() < 0 ? 'text-red' : 'text-blue'}"
+                        th:text="${'₹' + #numbers.formatDecimal(netSavings,1,'COMMA',2,'POINT')}">
+                    ₹0.00
+                </strong>
+
+                <small>
+                    Income minus expenses
+                </small>
+
+            </article>
+
+            <article class="kpi-card">
+
+                <div class="kpi-top">
+
+                    <div class="metric-icon purple-icon">
+                        <i class="bi bi-percent"></i>
+                    </div>
+
+                </div>
+
+                <span class="metric-label">
+                    Savings Rate
+                </span>
+
+                <strong class="metric-value"
+                        th:classappend="${savingsRate.signum() < 0 ? 'text-red' : 'text-purple'}"
+                        th:text="${totalIncome.signum() == 0
+                            ? 'N/A'
+                            : #numbers.formatDecimal(savingsRate,1,2) + '%'}">
+                    0%
+                </strong>
+
+                <small>
+                    Savings as a share of income
+                </small>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- ======================================
+         TRANSACTION STATISTICS
+    ======================================= -->
+
+    <section class="statistics-grid">
+
+        <article class="stat-card">
+
+            <div class="metric-icon red-icon">
+                <i class="bi bi-receipt"></i>
+            </div>
+
+            <div>
+
+                <span>Expense Transactions</span>
+
+                <strong th:text="${expenseCount}">
+                    0
+                </strong>
+
+            </div>
+
+        </article>
+
+        <article class="stat-card">
+
+            <div class="metric-icon green-icon">
+                <i class="bi bi-cash-coin"></i>
+            </div>
+
+            <div>
+
+                <span>Income Transactions</span>
+
+                <strong th:text="${incomeCount}">
+                    0
+                </strong>
+
+            </div>
+
+        </article>
+
+        <article class="stat-card">
+
+            <div class="metric-icon purple-icon">
+                <i class="bi bi-tags"></i>
+            </div>
+
+            <div>
+
+                <span>Expense Categories</span>
+
+                <strong th:text="${categoryExpenses.size()}">
+                    0
+                </strong>
+
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- FINANCIAL STATUS -->
+
+    <div class="financial-notice notice-danger"
+         th:if="${netSavings.signum() < 0}">
+
+        <i class="bi bi-exclamation-triangle"></i>
+
+        <div>
+
+            <strong>Financial Warning</strong>
+
+            <p>
+                Your recorded expenses exceed your recorded income.
+            </p>
+
+        </div>
+
+        <a th:href="@{/insights}">
+            Review Insights
+        </a>
+
+    </div>
+
+    <div class="financial-notice notice-success"
+         th:if="${netSavings.signum() > 0}">
+
+        <i class="bi bi-check-circle"></i>
+
+        <div>
+
+            <strong>Positive Cash Balance</strong>
+
+            <p>
+                Your recorded income is higher than your expenses.
+            </p>
+
+        </div>
+
+        <a th:href="@{/insights}">
+            Explore Insights
+        </a>
+
+    </div>
+
+    <!-- ======================================
+         INTERACTIVE CHARTS
+    ======================================= -->
+
+    <section class="charts-grid">
+
+        <article class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Cash Flow Overview</h2>
+
+                    <p>All-time income and expenses</p>
+
+                </div>
+
+                <div class="metric-icon blue-icon">
+                    <i class="bi bi-bar-chart"></i>
+                </div>
+
+            </div>
+
+            <div class="chart-container"
+                 th:if="${totalIncome.signum() > 0 or totalExpenses.signum() > 0}">
+
+                <canvas id="cashFlowChart"
+                        role="img"
+                        aria-label="Bar chart comparing total income and expenses">
+                </canvas>
+
+            </div>
+
+            <div class="empty-state"
+                 th:if="${totalIncome.signum() == 0 and totalExpenses.signum() == 0}">
+
+                <i class="bi bi-bar-chart"></i>
+
+                <h3>No financial data yet</h3>
+
+                <p>Add income or expenses to view your cash flow.</p>
+
+            </div>
+
+        </article>
+
+        <article class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Spending Breakdown</h2>
+
+                    <p>All-time expenses by category</p>
+
+                </div>
+
+                <div class="metric-icon purple-icon">
+                    <i class="bi bi-pie-chart"></i>
+                </div>
+
+            </div>
+
+            <div class="chart-container"
+                 th:if="${!categoryExpenses.isEmpty()}">
+
+                <canvas id="categoryChart"
+                        role="img"
+                        aria-label="Doughnut chart showing expense categories">
+                </canvas>
+
+            </div>
+
+            <div class="empty-state"
+                 th:if="${categoryExpenses.isEmpty()}">
+
+                <i class="bi bi-pie-chart"></i>
+
+                <h3>No expense data yet</h3>
+
+                <p>Your spending categories will appear here.</p>
+
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- ======================================
+         SMART FINANCIAL INSIGHTS
+    ======================================= -->
+
+    <section class="insights-banner">
+
+        <div class="insights-content">
+
+            <div class="insights-eyebrow">
+
+                <i class="bi bi-stars"></i>
+
+                FINANCIAL INTELLIGENCE
+
+            </div>
+
+            <h2>Understand your money better.</h2>
+
+            <p>
+                Discover personalized financial insights,
+                evaluate your financial health and identify
+                opportunities to improve your savings.
+            </p>
+
+            <div class="insights-features">
+
+                <span>
+                    <i class="bi bi-check-circle"></i>
+                    Financial Health Score
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle"></i>
+                    Spending Analysis
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle"></i>
+                    Smart Recommendations
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle"></i>
+                    Monthly Comparisons
+                </span>
+
+            </div>
+
+            <a th:href="@{/insights}"
+               class="btn insights-button">
+
+                Explore Smart Insights
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        <div class="insights-visual"
+             aria-hidden="true">
+
+            <div class="insights-orbit">
+
+                <i class="bi bi-lightbulb"></i>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ======================================
+         BUDGET MANAGEMENT
+    ======================================= -->
+
+    <section class="budget-grid">
+
+        <article class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Monthly Budget</h2>
+
+                    <p th:text="${currentMonthLabel}">
+                        Current Month
+                    </p>
+
+                </div>
+
+                <a th:href="@{/budgets}"
+                   class="text-link">
+
+                    Manage
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+            <!-- NO OVERALL BUDGET -->
+
+            <div th:if="${overallBudget == null}"
+                 class="budget-empty">
+
+                <div class="metric-icon blue-icon">
+                    <i class="bi bi-shield-plus"></i>
+                </div>
+
+                <h3>No monthly budget configured</h3>
+
+                <p>
+                    Set a spending limit to monitor your monthly expenses.
+                </p>
+
+                <div class="budget-spending">
+
+                    <span>Monthly Spending</span>
+
+                    <strong class="text-red"
+                            th:text="${'₹' + #numbers.formatDecimal(monthlySpending,1,'COMMA',2,'POINT')}">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+                <a th:href="@{/budgets/add}"
+                   class="btn primary-button">
+
+                    <i class="bi bi-plus-circle"></i>
+                    Set Monthly Budget
+
+                </a>
+
+            </div>
+
+            <!-- CONFIGURED BUDGET -->
+
+            <div th:if="${overallBudget != null}">
+
+                <div class="budget-values">
+
+                    <div>
+
+                        <span>Budget Amount</span>
+
+                        <strong th:text="${'₹' + #numbers.formatDecimal(overallBudget.budgetAmount(),1,'COMMA',2,'POINT')}">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Amount Spent</span>
+
+                        <strong class="text-red"
+                                th:text="${'₹' + #numbers.formatDecimal(overallBudget.spentAmount(),1,'COMMA',2,'POINT')}">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Remaining</span>
+
+                        <strong th:classappend="${overallBudget.remainingAmount().signum() < 0
+                                    ? 'text-red' : 'text-green'}"
+                                th:text="${'₹' + #numbers.formatDecimal(overallBudget.remainingAmount(),1,'COMMA',2,'POINT')}">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="budget-progress-track"
+                     role="progressbar"
+                     aria-label="Monthly budget utilization"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     th:attr="aria-valuenow=${overallBudget.progressPercentage()}">
+
+                    <div class="budget-progress-fill"
+                         th:classappend="${overallBudget.status()}"
+                         th:style="|width: ${overallBudget.progressPercentage()}%|">
+
+                    </div>
+
+                </div>
+
+                <div class="budget-status-row">
+
+                    <span th:text="|${overallBudget.utilization()}% utilized|">
+                        0% utilized
+                    </span>
+
+                    <span class="budget-status"
+                          th:classappend="${overallBudget.status()}"
+                          th:text="${#strings.replace(overallBudget.status(),'_',' ')}">
+                        SAFE
+                    </span>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- BUDGET ALERTS -->
+
+        <article class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Smart Budget Alerts</h2>
+
+                    <p>Current month notifications</p>
+
+                </div>
+
+                <span class="alert-counter"
+                      th:text="${budgetAlertCount}">
+                    0
+                </span>
+
+            </div>
+
+            <div th:if="${#lists.isEmpty(budgetAlerts)}"
+                 class="empty-state">
+
+                <div class="metric-icon green-icon mx-auto">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <h3>No budget alerts</h3>
+
+                <p>
+                    No configured budgets have triggered
+                    a warning for this month.
+                </p>
+
+            </div>
+
+            <div class="budget-alert"
+                 th:each="alert : ${budgetAlerts}"
+                 th:classappend="${alert.status() == 'EXCEEDED'
+                    ? 'alert-critical' : 'alert-warning-custom'}">
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                <div>
+
+                    <strong th:text="${alert.category()}">
+                        Overall
+                    </strong>
+
+                    <p th:if="${alert.status() == 'WARNING'}"
+                       th:text="|Budget is ${alert.utilization()}% utilized.|">
+                    </p>
+
+                    <p th:if="${alert.status() == 'LIMIT_REACHED'}">
+                        Budget limit has been reached.
+                    </p>
+
+                    <p th:if="${alert.status() == 'EXCEEDED'}"
+                       th:text="|Budget exceeded by ₹${alert.remainingAmount().abs()}.|">
+                    </p>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- ======================================
+         QUICK ACCESS MODULES
+    ======================================= -->
+
+    <section>
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Financial Workspace</h2>
+
+                <p>Everything you need to manage your finances.</p>
+
+            </div>
+
+        </div>
+
+        <div class="workspace-grid">
+
+            <a th:href="@{/transactions}"
+               class="workspace-card">
+
+                <div class="metric-icon blue-icon">
+                    <i class="bi bi-funnel"></i>
+                </div>
+
+                <h3>Transaction Management</h3>
+
+                <p>
+                    Search, filter, sort and browse your expenses.
+                </p>
+
+                <span class="workspace-link">
+
+                    Manage Transactions
+                    <i class="bi bi-arrow-right"></i>
+
+                </span>
+
+            </a>
+
+            <a th:href="@{/analytics}"
+               class="workspace-card">
+
+                <div class="metric-icon purple-icon">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+
+                <h3>Advanced Analytics</h3>
+
+                <p>
+                    Explore monthly trends, spending patterns
+                    and savings performance.
+                </p>
+
+                <span class="workspace-link">
+
+                    View Analytics
+                    <i class="bi bi-arrow-right"></i>
+
+                </span>
+
+            </a>
+
+            <a th:href="@{/reports}"
+               class="workspace-card">
+
+                <div class="metric-icon green-icon">
+                    <i class="bi bi-file-earmark-arrow-down"></i>
+                </div>
+
+                <h3>Reports &amp; Export</h3>
+
+                <p>
+                    Generate monthly PDF reports and export
+                    financial records as CSV files.
+                </p>
+
+                <span class="workspace-link">
+
+                    View Reports
+                    <i class="bi bi-arrow-right"></i>
+
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ======================================
+         CATEGORY-WISE EXPENSE DETAILS
+    ======================================= -->
+
+    <section class="dashboard-panel">
+
+        <div class="panel-heading">
+
+            <div>
+
+                <h2>Category-wise Expenses</h2>
+
+                <p>Detailed all-time spending distribution</p>
+
+            </div>
+
+            <a th:href="@{/analytics}"
+               class="text-link">
+
+                View Analytics
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        <div class="empty-state"
+             th:if="${categoryExpenses.isEmpty()}">
+
+            <i class="bi bi-folder2-open"></i>
+
+            <h3>No categories available</h3>
+
+            <p>Add an expense to start tracking spending.</p>
+
+        </div>
+
+        <div class="category-list">
+
+            <div class="category-row"
+                 th:each="entry : ${categoryExpenses}">
+
+                <div class="category-info">
+
+                    <div class="category-icon">
+                        <i class="bi bi-tag"></i>
+                    </div>
+
+                    <span th:text="${entry.key}">
+                        Food
+                    </span>
+
+                </div>
+
+                <strong th:text="${'₹' + #numbers.formatDecimal(entry.value,1,'COMMA',2,'POINT')}">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ======================================
+         EXPENSE HISTORY
+    ======================================= -->
+
+    <section class="dashboard-panel">
+
+        <div class="panel-heading expense-heading">
+
+            <div>
+
+                <h2>Expense History</h2>
+
+                <p>View and manage your recorded expenses.</p>
+
+            </div>
+
+            <div class="header-actions">
+
+                <a th:href="@{/transactions}"
+                   class="btn secondary-button">
+
+                    <i class="bi bi-search"></i>
+                    Search &amp; Filter
+
+                </a>
+
+                <a th:href="@{/expenses/add}"
+                   class="btn primary-button">
+
+                    <i class="bi bi-plus-lg"></i>
+                    Add Expense
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table expense-table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">ID</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Payment</th>
+                        <th scope="col">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="expense : ${expenses}">
+
+                        <td class="muted-text"
+                            th:text="${expense.id}">
+                        </td>
+
+                        <td>
+
+                            <div class="transaction-title">
+
+                                <div class="transaction-icon">
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </div>
+
+                                <span th:text="${expense.title}">
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                        <td class="text-red fw-bold"
+                            th:text="${'₹' + #numbers.formatDecimal(expense.amount,1,'COMMA',2,'POINT')}">
+                        </td>
+
+                        <td>
+
+                            <span class="category-badge"
+                                  th:text="${expense.category}">
+                            </span>
+
+                        </td>
+
+                        <td th:text="${expense.date}">
+                        </td>
+
+                        <td>
+
+                            <span class="payment-label"
+                                  th:text="${expense.paymentMethod}">
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <a th:href="@{/expenses/edit/{id}(id=${expense.id})}"
+                                   class="table-edit"
+                                   aria-label="Edit expense"
+                                   title="Edit expense">
+
+                                    <i class="bi bi-pencil-square"></i>
+
+                                </a>
+
+                                <form th:action="@{/expenses/delete/{id}(id=${expense.id})}"
+                                      method="post"
+                                      class="m-0"
+                                      onsubmit="return confirm('Delete this expense?');">
+
+                                    <button type="submit"
+                                            class="table-delete"
+                                            aria-label="Delete expense"
+                                            title="Delete expense">
+
+                                        <i class="bi bi-trash3"></i>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(expenses)}">
+
+                        <td colspan="7">
+
+                            <div class="empty-state">
+
+                                <i class="bi bi-receipt"></i>
+
+                                <h3>No expenses recorded</h3>
+
+                                <p>Add your first expense to get started.</p>
+
+                                <a th:href="@{/expenses/add}"
+                                   class="btn primary-button">
+
+                                    Add Expense
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="dashboard-footer">
+
+        <strong>
+            FinTrack | Intelligent Personal Finance Platform
+        </strong>
+
+        <p>
+            Financial Clarity. Smarter Decisions.
+        </p>
+
+    </footer>
+
+</main>
+
+<!-- ==========================================
+     CHART DATA FROM SPRING BOOT
+=========================================== -->
+
+<script th:inline="javascript">
+
+    window.finTrackDashboard = {
+
+        totalIncome: /*[[${totalIncome}]]*/ 0,
+
+        totalExpenses: /*[[${totalExpenses}]]*/ 0,
+
+        categoryExpenses: /*[[${categoryExpenses}]]*/ {}
+
+    };
+
+</script>
+
+<!-- BOOTSTRAP -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<!-- CHART.JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js">
+</script>
+
+<!-- DASHBOARD JAVASCRIPT -->
+
+<script th:src="@{/js/dashboard.js}">
+</script>
+
+</body>
+
+</html>

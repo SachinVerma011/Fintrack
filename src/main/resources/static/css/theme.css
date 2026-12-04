@@ -1,0 +1,698 @@
+
+/* ==========================================
+   FINTRACK - GLOBAL THEME ENGINE
+=========================================== */
+
+/* DARK THEME */
+
+html[data-theme="dark"] {
+
+    --ft-background: #0b1120;
+    --ft-surface: #151f32;
+    --ft-surface-secondary: #1e293b;
+    --ft-border: #29364c;
+
+    --ft-text: #f1f5f9;
+    --ft-text-secondary: #cbd5e1;
+    --ft-muted: #94a3b8;
+
+    --ft-primary: #60a5fa;
+    --ft-green: #4ade80;
+    --ft-red: #fb7185;
+    --ft-purple: #c084fc;
+    --ft-orange: #fbbf24;
+
+    --ft-input: #111827;
+    --ft-shadow: rgba(0, 0, 0, 0.25);
+
+    color-scheme: dark;
+
+}
+
+/* LIGHT THEME */
+
+html[data-theme="light"] {
+
+    --ft-background: #f1f5f9;
+    --ft-surface: #ffffff;
+    --ft-surface-secondary: #f8fafc;
+    --ft-border: #dbe3ed;
+
+    --ft-text: #0f172a;
+    --ft-text-secondary: #334155;
+    --ft-muted: #64748b;
+
+    --ft-primary: #1d4ed8;
+    --ft-green: #15803d;
+    --ft-red: #be123c;
+    --ft-purple: #7e22ce;
+    --ft-orange: #a16207;
+
+    --ft-input: #ffffff;
+    --ft-shadow: rgba(15, 23, 42, 0.08);
+
+    color-scheme: light;
+
+}
+
+/* ==========================================
+   DASHBOARD VARIABLE OVERRIDES
+=========================================== */
+
+html[data-theme="light"] {
+
+    --background: var(--ft-background);
+    --sidebar: var(--ft-surface);
+    --surface: var(--ft-surface);
+    --surface-hover: #eff6ff;
+    --border: var(--ft-border);
+
+    --text-primary: var(--ft-text);
+    --text-secondary: var(--ft-text-secondary);
+    --text-muted: var(--ft-muted);
+
+    --blue: var(--ft-primary);
+    --green: var(--ft-green);
+    --red: var(--ft-red);
+    --purple: var(--ft-purple);
+    --orange: var(--ft-orange);
+
+}
+
+/* ==========================================
+   GLOBAL PAGE STYLING
+=========================================== */
+
+html[data-theme="light"] body {
+
+    background: var(--ft-background) !important;
+    color: var(--ft-text) !important;
+
+    color-scheme: light;
+
+}
+
+html[data-theme="dark"] body {
+
+    color-scheme: dark;
+
+}
+
+html[data-theme="light"] .text-muted,
+html[data-theme="light"] .muted-text {
+
+    color: var(--ft-muted) !important;
+
+}
+
+/* ==========================================
+   LIGHT MODE - NAVIGATION
+=========================================== */
+
+html[data-theme="light"] .sidebar,
+html[data-theme="light"] .mobile-header,
+html[data-theme="light"] .navbar {
+
+    background: var(--ft-surface) !important;
+    color: var(--ft-text) !important;
+
+    border-color: var(--ft-border) !important;
+
+}
+
+html[data-theme="light"] .brand-name,
+html[data-theme="light"] .navbar-brand {
+
+    color: #0f172a !important;
+
+}
+
+html[data-theme="light"] .sidebar-link {
+
+    color: #475569;
+
+}
+
+html[data-theme="light"] .sidebar-link:hover {
+
+    background: #eff6ff;
+    color: #1d4ed8;
+
+}
+
+html[data-theme="light"] .sidebar-link.active {
+
+    background: #2563eb;
+    color: #ffffff;
+
+}
+
+html[data-theme="light"] .insights-link:not(.active) {
+
+    color: #7e22ce;
+
+}
+
+html[data-theme="light"] .profile-icon {
+
+    background: #dbeafe;
+    color: #1d4ed8;
+
+}
+
+html[data-theme="light"] .mobile-menu-button {
+
+    color: #0f172a;
+
+}
+
+html[data-theme="light"] .btn-close-white {
+
+    filter: none;
+
+}
+
+html[data-theme="light"] .navbar .nav-link {
+
+    color: #475569 !important;
+
+}
+
+html[data-theme="light"] .navbar .nav-link.active {
+
+    color: #1d4ed8 !important;
+
+}
+
+html[data-theme="light"] .navbar .btn-outline-light {
+
+    color: #334155;
+    border-color: #cbd5e1;
+
+}
+
+html[data-theme="light"] .navbar .btn-outline-light:hover {
+
+    background: #eff6ff;
+    color: #1d4ed8;
+
+}
+
+html[data-theme="light"] .navbar .btn-light {
+
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+
+}
+
+html[data-theme="light"] .navbar-toggler {
+
+    background: #334155;
+
+}
+
+/* ==========================================
+   CARDS AND PANELS
+=========================================== */
+
+html[data-theme="light"] :is(
+
+    .card,
+    .dashboard-panel,
+    .dashboard-card,
+    .financial-card,
+    .transaction-card,
+    .budget-dashboard-card,
+    .budget-card,
+    .analytics-card,
+    .report-card,
+    .reports-card,
+    .insights-card,
+    .insight-card,
+    .insights-panel,
+    .health-panel,
+    .health-score-card,
+    .summary-card,
+    .workspace-card,
+    .stat-card,
+    .kpi-card,
+    .metric-card
+
+) {
+
+    background: var(--ft-surface) !important;
+    color: var(--ft-text) !important;
+
+    border-color: var(--ft-border) !important;
+
+    box-shadow: 0 4px 16px var(--ft-shadow);
+
+}
+
+/* ==========================================
+   FINANCIAL SUMMARY CARDS
+=========================================== */
+
+html[data-theme="light"] :is(
+
+    .income-summary,
+    .transaction-stat
+
+) {
+
+    background: #ffffff !important;
+    color: #0f172a !important;
+
+    border: 1px solid var(--ft-border);
+
+}
+
+html[data-theme="light"] .income-green h3 {
+
+    color: var(--ft-green) !important;
+
+}
+
+html[data-theme="light"] :is(
+
+    .income-red,
+    .stat-red
+
+) h3 {
+
+    color: var(--ft-red) !important;
+
+}
+
+html[data-theme="light"] :is(
+
+    .income-blue,
+    .stat-blue
+
+) h3 {
+
+    color: var(--ft-primary) !important;
+
+}
+
+html[data-theme="light"] :is(
+
+    .income-purple,
+    .stat-purple
+
+) h3 {
+
+    color: var(--ft-purple) !important;
+
+}
+
+html[data-theme="light"] :is(
+
+    .income-summary,
+    .transaction-stat
+
+) :is(p, small) {
+
+    color: var(--ft-muted) !important;
+
+}
+
+/* ==========================================
+   FORMS AND INPUTS
+=========================================== */
+
+html[data-theme="light"] :is(
+
+    .form-control,
+    .form-select,
+    .input-group-text
+
+) {
+
+    background-color: var(--ft-input) !important;
+    color: var(--ft-text) !important;
+
+    border-color: #cbd5e1 !important;
+
+    color-scheme: light;
+
+}
+
+html[data-theme="light"] .form-label {
+
+    color: var(--ft-text-secondary) !important;
+
+}
+
+html[data-theme="light"] .form-control::placeholder {
+
+    color: #94a3b8;
+
+}
+
+html[data-theme="light"] :is(
+
+    .form-control,
+    .form-select
+
+):focus {
+
+    border-color: #60a5fa !important;
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.12);
+
+}
+
+html[data-theme="light"] select option {
+
+    background: #ffffff;
+    color: #0f172a;
+
+}
+
+/* ==========================================
+   TABLES
+=========================================== */
+
+html[data-theme="light"] .table {
+
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ft-text-secondary);
+    --bs-table-border-color: var(--ft-border);
+
+    --bs-table-hover-bg: #eff6ff;
+    --bs-table-hover-color: #0f172a;
+
+    --bs-table-striped-bg: #f8fafc;
+    --bs-table-striped-color: #334155;
+
+    color: var(--ft-text-secondary) !important;
+
+}
+
+html[data-theme="light"] .table thead th {
+
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+
+    border-color: var(--ft-border) !important;
+
+}
+
+html[data-theme="light"] .table tbody td {
+
+    background-color: transparent;
+    border-color: var(--ft-border) !important;
+
+}
+
+html[data-theme="light"] :is(
+
+    .category-badge,
+    .transaction-category
+
+) {
+
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+
+}
+
+html[data-theme="light"] .payment-badge {
+
+    background: #e2e8f0 !important;
+    color: #334155 !important;
+
+}
+
+/* ==========================================
+   SMART INSIGHTS BANNER
+=========================================== */
+
+html[data-theme="light"] .insights-banner {
+
+    background: linear-gradient(
+
+        120deg,
+        #eff6ff,
+        #f5f3ff
+
+    );
+
+    border-color: #c7d2fe;
+
+    color: #1e293b;
+
+}
+
+html[data-theme="light"] .insights-banner p {
+
+    color: #475569;
+
+}
+
+html[data-theme="light"] .insights-eyebrow,
+html[data-theme="light"] .insights-features span {
+
+    color: #6d28d9;
+
+}
+
+html[data-theme="light"] .insights-features i {
+
+    color: #7c3aed;
+
+}
+
+html[data-theme="light"] .insights-button {
+
+    background: #4f46e5;
+    color: #ffffff;
+
+}
+
+html[data-theme="light"] .insights-button:hover {
+
+    background: #4338ca;
+    color: #ffffff;
+
+}
+
+html[data-theme="light"] .insights-orbit i {
+
+    color: #7c3aed;
+
+}
+
+/* ==========================================
+   BUDGET AND FINANCIAL STATUS
+=========================================== */
+
+html[data-theme="light"] :is(
+
+    .budget-progress-track,
+    .budget-progress,
+    .progress
+
+) {
+
+    background-color: #e2e8f0;
+
+}
+
+html[data-theme="light"] .budget-status.SAFE {
+
+    background: #dcfce7;
+    color: #15803d;
+
+}
+
+html[data-theme="light"] .budget-status.WARNING,
+html[data-theme="light"] .budget-status.LIMIT_REACHED {
+
+    background: #fef3c7;
+    color: #92400e;
+
+}
+
+html[data-theme="light"] .budget-status.EXCEEDED {
+
+    background: #ffe4e6;
+    color: #be123c;
+
+}
+
+html[data-theme="light"] .notice-success {
+
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #15803d;
+
+}
+
+html[data-theme="light"] .notice-danger {
+
+    background: #fff1f2;
+    border-color: #fecdd3;
+    color: #be123c;
+
+}
+
+html[data-theme="light"] .alert-critical {
+
+    background: #fff1f2;
+    border-color: #fecdd3;
+    color: #be123c;
+
+}
+
+html[data-theme="light"] .alert-warning-custom {
+
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+
+}
+
+/* ==========================================
+   GLOBAL THEME TOGGLE BUTTON
+=========================================== */
+
+.fintrack-theme-toggle {
+
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    z-index: 1035;
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid var(--ft-border);
+    border-radius: 50%;
+
+    background: var(--ft-surface);
+    color: var(--ft-text);
+
+    box-shadow:
+        0 6px 24px var(--ft-shadow);
+
+    cursor: pointer;
+
+    transition:
+
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.fintrack-theme-toggle:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 30px var(--ft-shadow);
+
+}
+
+.fintrack-theme-toggle:focus-visible {
+
+    outline: 3px solid var(--ft-primary);
+    outline-offset: 4px;
+
+}
+
+.fintrack-theme-toggle svg {
+
+    width: 24px;
+    height: 24px;
+
+    pointer-events: none;
+
+}
+
+html[data-theme="dark"] .fintrack-theme-toggle {
+
+    color: #fbbf24;
+
+}
+
+html[data-theme="light"] .fintrack-theme-toggle {
+
+    color: #334155;
+
+}
+
+/* ==========================================
+   THEME TRANSITIONS
+=========================================== */
+
+body,
+.dashboard-panel,
+.kpi-card,
+.stat-card,
+.workspace-card,
+.sidebar,
+.navbar,
+.card,
+.form-control,
+.form-select {
+
+    transition:
+
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+=========================================== */
+
+@media (max-width: 576px) {
+
+    .fintrack-theme-toggle {
+
+        width: 46px;
+        height: 46px;
+
+        right: 16px;
+        bottom: 16px;
+
+    }
+
+    .fintrack-theme-toggle svg {
+
+        width: 21px;
+        height: 21px;
+
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+
+    }
+
+}
