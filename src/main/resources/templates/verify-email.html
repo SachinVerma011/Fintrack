@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>FinTrack | Activate Account</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+
+<div class="auth-layout">
+
+    <section class="brand-panel">
+
+        <div class="brand-logo">FinTrack</div>
+
+        <span class="brand-tag">
+            SECURE ACCOUNT ACTIVATION
+        </span>
+
+        <h1>Your finances.<br>Your account.</h1>
+
+        <p>
+            Establish your personal credentials
+            and activate your secure FinTrack account.
+        </p>
+
+        <div class="feature">Verified email ownership</div>
+        <div class="feature">Secure password establishment</div>
+        <div class="feature">Single-use activation links</div>
+
+        <div class="brand-footer">
+            Financial Clarity. Smarter Decisions.
+        </div>
+
+    </section>
+
+    <section class="form-panel">
+
+        <div class="auth-card">
+
+            <div class="auth-label">ACCOUNT SECURITY</div>
+
+            <div th:if="${validToken}">
+
+                <h2>Activate your account</h2>
+
+                <p class="subtitle">
+                    Set your own name and password to
+                    complete email verification.
+                </p>
+
+                <div th:if="${error}"
+                     th:text="${error}"
+                     class="alert alert-error">
+                </div>
+
+                <form th:action="@{/verify-email}"
+                      method="post">
+
+                    <input type="hidden"
+                           name="token"
+                           th:value="${token}">
+
+                    <label for="name">Full Name</label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           maxlength="100"
+                           autocomplete="name"
+                           required>
+
+                    <label for="password">New Password</label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           minlength="8"
+                           maxlength="72"
+                           autocomplete="new-password"
+                           required>
+
+                    <label for="confirmPassword">
+                        Confirm New Password
+                    </label>
+
+                    <input type="password"
+                           id="confirmPassword"
+                           name="confirmPassword"
+                           minlength="8"
+                           maxlength="72"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="submit"
+                            class="primary-btn">
+                        Activate Account
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div th:unless="${validToken}">
+
+                <h2>Verification unavailable</h2>
+
+                <div class="alert alert-error">
+                    This link is invalid, expired or already used.
+                </div>
+
+            </div>
+
+            <p class="auth-link">
+                <a th:href="@{/resend-verification}">
+                    Request a new verification link
+                </a>
+            </p>
+
+            <p class="auth-link">
+                <a th:href="@{/login}">Return to sign in</a>
+            </p>
+
+            <div class="secure-note">
+                Protected by FinTrack account security
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

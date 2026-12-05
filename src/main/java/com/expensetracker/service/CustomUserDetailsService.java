@@ -17,6 +17,11 @@ public class CustomUserDetailsService
 
     private final UserRepository userRepository;
 
+    @org.springframework.beans.factory.annotation.Value(
+        "${fintrack.email.verification-required:false}"
+    )
+    private boolean verificationRequired;
+
     public CustomUserDetailsService(
             UserRepository userRepository) {
 
@@ -33,10 +38,10 @@ public class CustomUserDetailsService
                         new UsernameNotFoundException(
                                 "Invalid email or password."));
 
-        return org.springframework.security.core.userdetails
-                .User.withUsername(user.getEmail())
-                .password(user.getPassword())
-                .authorities(user.getRole())
-                .build();
+        return new com.expensetracker.security.FinTrackPrincipal(
+                user.getEmail(),
+                user.getPassword(),
+                user.getRole(),
+                !(verificationRequired && !user.isEmailVerified()));
     }
 }

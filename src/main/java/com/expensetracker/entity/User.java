@@ -23,6 +23,17 @@ public class User {
     @Column(nullable = false)
     private String role = "ROLE_USER";
 
+    @Column(name = "email_verified", nullable = false)
+    private boolean emailVerified = false;
+
+    public boolean isEmailVerified() {
+        return emailVerified;
+    }
+
+    public void setEmailVerified(boolean emailVerified) {
+        this.emailVerified = emailVerified;
+    }
+
     public User() {
     }
 

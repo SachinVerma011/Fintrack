@@ -77,6 +77,46 @@
                 Account created successfully. Please sign in.
             </div>
 
+            <div th:if="${param.verificationPending}"
+                 class="alert alert-success">
+                If registration was accepted, check your email
+                for a verification link.
+            </div>
+
+            <div th:if="${param.verified}"
+                 class="alert alert-success">
+                Email verified successfully. You can now sign in.
+            </div>
+
+            <div th:if="${param.invalidToken}"
+                 class="alert alert-error">
+                This verification link is invalid or expired.
+            </div>
+
+            <div th:if="${param.verificationResent}"
+                 class="alert alert-success">
+                If your account is eligible, a verification
+                email will be sent.
+            </div>
+
+            <div th:if="${param.resetRequested}"
+                 class="alert alert-success">
+                If your account is eligible, a password
+                reset link will be sent to your email.
+            </div>
+
+            <div th:if="${param.passwordReset}"
+                 class="alert alert-success">
+                Password reset successfully.
+                Please sign in with your new password.
+            </div>
+
+            <div th:if="${param.sessionExpired}"
+                 class="alert alert-error">
+                Your session is no longer valid.
+                Please sign in again.
+            </div>
+
             <form th:action="@{/login}" method="post">
 
                 <label for="email">Email Address</label>
@@ -108,6 +148,18 @@
                 Don't have an account?
                 <a th:href="@{/register}">
                     Create account
+                </a>
+            </p>
+
+            <p class="auth-link">
+                <a th:href="@{/resend-verification}">
+                    Resend verification email
+                </a>
+            </p>
+
+            <p class="auth-link">
+                <a th:href="@{/forgot-password}">
+                    Forgot Password?
                 </a>
             </p>
 

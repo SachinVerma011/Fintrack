@@ -17,6 +17,14 @@ public class AuthController {
 
     private final UserService userService;
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.expensetracker.service.AsyncAuthenticationService asyncAuthentication;
+
+    @org.springframework.beans.factory.annotation.Value(
+        "${fintrack.email.verification-required:false}"
+    )
+    private boolean verificationRequired;
+
     public AuthController(UserService userService) {
 
         this.userService = userService;
@@ -54,6 +62,20 @@ public class AuthController {
         }
 
         try {
+
+            if (verificationRequired) {
+
+                if (!asyncAuthentication.register(registrationDto)) {
+
+                    model.addAttribute(
+                            "error",
+                            "Registration is temporarily busy. Please try again.");
+
+                    return "register";
+                }
+
+                return "redirect:/login?verificationPending";
+            }
 
             userService.registerUser(registrationDto);
 

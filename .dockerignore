@@ -1,0 +1,43 @@
+# Deny everything by default
+**
+
+# Required Maven build files
+!pom.xml
+!mvnw
+!.mvn/
+!.mvn/**
+
+# Required application source
+!src/
+!src/main/
+!src/main/**
+
+# Sensitive exclusions must remain last
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks
+**/*.mv.db
+**/*.trace.db
+**/*.h2.db
+**/*.sqlite
+**/*.sqlite3
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+**/application-secrets.properties
+**/application-secrets.yml
+**/application-secrets.yaml
+**/*.log
+**/*.tmp
+**/*.bak
+**/*.backup
+**/*.backup-*
+**/backups/
+**/backup/
+**/data/
+**/node_modules/
+**/.neon/
+**/.git/

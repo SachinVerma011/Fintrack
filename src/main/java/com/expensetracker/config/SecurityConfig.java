@@ -1,5 +1,13 @@
 package com.expensetracker.config;
 
+import com.expensetracker.security.RequestRateLimiter;
+import com.expensetracker.security.ProductionRateLimitFilter;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.web.csrf.CsrfFilter;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
+
+
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.context.annotation.Bean;
@@ -23,6 +31,50 @@ import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
+    @Value("${fintrack.security.hardening.enabled:false}")
+    private boolean productionHardening;
+
+    private final RequestRateLimiter productionLimiter =
+            new RequestRateLimiter(10000);
+
+    private void applyProductionHardening(
+            HttpSecurity http) throws Exception {
+
+        if (!productionHardening) {
+            return;
+        }
+
+        http.headers(headers -> headers
+
+                .frameOptions(frame -> frame.deny())
+
+                .contentTypeOptions(Customizer.withDefaults())
+
+                .referrerPolicy(referrer -> referrer.policy(
+                        ReferrerPolicyHeaderWriter
+                                .ReferrerPolicy.NO_REFERRER))
+
+                .httpStrictTransportSecurity(hsts -> hsts
+                        .includeSubDomains(false)
+                        .maxAgeInSeconds(31536000))
+
+                .contentSecurityPolicy(csp -> csp
+                        .policyDirectives(
+                                "default-src 'self'; "
+                                + "object-src 'none'; "
+                                + "base-uri 'self'; "
+                                + "frame-ancestors 'none'; "
+                                + "form-action 'self'")
+                        .reportOnly())
+        );
+
+        http.addFilterAfter(
+                new ProductionRateLimitFilter(
+                        productionLimiter),
+                CsrfFilter.class);
+    }
+
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -138,6 +190,7 @@ public class SecurityConfig {
 
             .logout(logout -> logout.disable());
 
+        applyProductionHardening(http);
         return http.build();
     }
 
@@ -145,8 +198,16 @@ public class SecurityConfig {
     @Bean
     @Order(2)
     public SecurityFilterChain webSecurityFilterChain(
-            HttpSecurity http
+            HttpSecurity http,
+            com.expensetracker.repository.UserRepository users
     ) throws Exception {
+
+        if (productionHardening) {
+
+            http.addFilterBefore(
+                    new com.expensetracker.security.PasswordSessionFilter(users),
+                    org.springframework.security.web.access.intercept.AuthorizationFilter.class);
+        }
 
         http
             .authorizeHttpRequests(auth -> auth
@@ -154,6 +215,10 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/login",
                     "/register",
+                    "/verify-email",
+                    "/resend-verification",
+                    "/forgot-password",
+                    "/reset-password",
                     "/css/**",
                     "/js/**",
                     "/images/**",
@@ -195,6 +260,7 @@ public class SecurityConfig {
                 .permitAll()
             );
 
+        applyProductionHardening(http);
         return http.build();
     }
 }

@@ -1,0 +1,201 @@
+name: FinTrack CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fintrack-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  test-and-package:
+
+    name: Java 21 - Test and Package
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    env:
+      SPRING_PROFILES_ACTIVE: test
+      FINTRACK_EMAIL_ENABLED: "false"
+      SPRING_FLYWAY_ENABLED: "false"
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Prepare Maven Wrapper
+        run: |
+          sed -i 's/\r$//' mvnw
+          chmod +x mvnw
+
+      - name: Run automated tests and coverage
+        run: |
+          ./mvnw -B -ntp \
+            -DskipTests=false \
+            -Dmaven.test.skip=false \
+            -Dmaven.test.failure.ignore=false \
+            -Dspring.profiles.active=test \
+            -Dspring.flyway.enabled=false \
+            -DFINTRACK_EMAIL_ENABLED=false \
+            '-Dspring.datasource.url=jdbc:h2:mem:fintrack_ci;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE' \
+            -Dspring.datasource.driver-class-name=org.h2.Driver \
+            -Dspring.datasource.username=sa \
+            -Dspring.datasource.password= \
+            -Dspring.jpa.hibernate.ddl-auto=create-drop \
+            verify
+
+      - name: Verify test results
+        run: |
+          python3 - <<'PY'
+          import glob
+          import xml.etree.ElementTree as ET
+
+          reports = glob.glob("target/surefire-reports/TEST-*.xml")
+
+          if not reports:
+              raise SystemExit("No test reports found.")
+
+          totals = {
+              "tests": 0,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+          }
+
+          for report in reports:
+              root = ET.parse(report).getroot()
+
+              for key in totals:
+                  totals[key] += int(root.get(key, "0"))
+
+          print("Test reports:", len(reports))
+
+          for key, value in totals.items():
+              print(f"{key}: {value}")
+
+          if totals["tests"] < 920:
+              raise SystemExit("Expected at least 920 tests.")
+
+          if any(totals[k] for k in
+                 ("failures", "errors", "skipped")):
+              raise SystemExit("Regression verification failed.")
+
+          print("ALL REGRESSION TESTS PASSED")
+
+          with open(
+              __import__("os").environ["GITHUB_STEP_SUMMARY"],
+              "a"
+          ) as summary:
+              summary.write("## FinTrack Test Results\n\n")
+              summary.write("| Metric | Result |\n")
+              summary.write("|---|---:|\n")
+
+              for key, value in totals.items():
+                  summary.write(f"| {key} | {value} |\n")
+          PY
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fintrack-test-reports
+          path: target/surefire-reports/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Upload JaCoCo coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fintrack-coverage
+          path: target/site/jacoco/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Upload application JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: fintrack-application
+          path: target/expense-tracker-0.0.1-SNAPSHOT.jar
+          retention-days: 7
+          if-no-files-found: error
+
+  docker-build:
+
+    name: Production Docker Build
+
+    needs: test-and-package
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build production Docker image
+        run: |
+          docker build --pull \
+            --tag fintrack:${{ github.sha }} .
+
+      - name: Verify container runtime
+        run: |
+          docker run --rm \
+            --entrypoint java \
+            fintrack:${{ github.sha }} \
+            -version
+
+          docker run --rm \
+            --entrypoint sh \
+            fintrack:${{ github.sha }} \
+            -c 'test "$(id -u)" -ne 0'
+
+          docker run --rm \
+            --entrypoint sh \
+            fintrack:${{ github.sha }} \
+            -c 'test -s /app/fintrack.jar'
+
+          echo "JAVA RUNTIME VERIFIED"
+          echo "NON-ROOT CONTAINER VERIFIED"
+          echo "APPLICATION JAR VERIFIED"
+
+      - name: Inspect image configuration
+        run: |
+          docker image inspect \
+            fintrack:${{ github.sha }} \
+            --format 'User={{.Config.User}} Size={{.Size}}'
+
+          docker images fintrack
+
+          echo "## Docker Build" >> "$GITHUB_STEP_SUMMARY"
+          echo "Production image built successfully." >> "$GITHUB_STEP_SUMMARY"
+          echo "Java runtime and non-root user verified." >> "$GITHUB_STEP_SUMMARY"
+          echo "Production database was not contacted." >> "$GITHUB_STEP_SUMMARY"

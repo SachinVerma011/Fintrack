@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>FinTrack | Resend Verification</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+
+<div class="auth-layout">
+
+    <section class="brand-panel">
+
+        <div class="brand-logo">FinTrack</div>
+
+        <span class="brand-tag">ACCOUNT VERIFICATION</span>
+
+        <h1>Continue your<br>financial journey.</h1>
+
+        <p>
+            Request a new verification email to
+            complete your account activation.
+        </p>
+
+        <div class="feature">Secure email verification</div>
+        <div class="feature">Protected account access</div>
+
+        <div class="brand-footer">
+            Financial Clarity. Smarter Decisions.
+        </div>
+
+    </section>
+
+    <section class="form-panel">
+
+        <div class="auth-card">
+
+            <div class="auth-label">ACCOUNT SECURITY</div>
+
+            <h2>Resend verification</h2>
+
+            <p class="subtitle">
+                Enter your registered email address.
+                If eligible, you will receive a new link.
+            </p>
+
+            <form th:action="@{/resend-verification}"
+                  method="post">
+
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       maxlength="254"
+                       placeholder="you@example.com"
+                       autocomplete="email"
+                       required>
+
+                <button type="submit"
+                        class="primary-btn">
+                    Send Verification Email
+                </button>
+
+            </form>
+
+            <p class="auth-link">
+                <a th:href="@{/login}">Return to sign in</a>
+            </p>
+
+            <div class="secure-note">
+                Protected by FinTrack account security
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

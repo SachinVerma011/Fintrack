@@ -152,3 +152,19 @@ replay_pid*
 
 # Timestamped source backups
 *.backup-*
+.neon
+node_modules/
+
+/.env.local
+/.neon
+/node_modules/
+
+# Database migrations
+!src/main/resources/db/migration/*.sql
+
+# Local deployment tooling
+/.neon/
+/neon.ts
+/package.json
+/package-lock.json
+/data/
