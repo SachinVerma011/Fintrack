@@ -19,6 +19,21 @@ public class ResendEmailService {
     private static final URI ENDPOINT =
             URI.create("https://api.resend.com/emails");
 
+    @Value("${FINTRACK_EMAIL_PROVIDER:resend}")
+    private String emailProvider = "resend";
+
+    @Value("${GMAIL_CLIENT_ID:}")
+    private String gmailClientId;
+
+    @Value("${GMAIL_CLIENT_SECRET:}")
+    private String gmailClientSecret;
+
+    @Value("${GMAIL_REFRESH_TOKEN:}")
+    private String gmailRefreshToken;
+
+    @Value("${GMAIL_SENDER_EMAIL:}")
+    private String gmailSenderEmail;
+
     private final boolean enabled;
     private final String apiKey;
     private final String sender;
@@ -110,6 +125,25 @@ public class ResendEmailService {
         if (!enabled) {
             throw new EmailDeliveryException(
                     "Email delivery is disabled.");
+        }
+
+        if ("gmail".equalsIgnoreCase(emailProvider)) {
+
+            GmailEmailSender.send(
+                    gmailClientId,
+                    gmailClientSecret,
+                    gmailRefreshToken,
+                    gmailSenderEmail,
+                    recipient,
+                    subject,
+                    html);
+
+            return;
+        }
+
+        if (!"resend".equalsIgnoreCase(emailProvider)) {
+            throw new EmailDeliveryException(
+                    "Unsupported email provider.");
         }
 
         if (apiKey == null ||
