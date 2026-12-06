@@ -213,6 +213,12 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
 
                 .requestMatchers(
+                    org.springframework.http.HttpMethod.GET,
+                    "/privacy",
+                    "/terms"
+                ).permitAll()
+
+                .requestMatchers(
                     "/login",
                     "/register",
                     "/verify-email",
