@@ -529,3 +529,46 @@ GitHub: https://github.com/SachinVerma011
 Financial Clarity. Smarter Decisions.
 
 </div>
+
+<!-- FINTRACK-LIVE-START -->
+
+## Live Deployment
+
+[![Live Application](https://img.shields.io/badge/FinTrack-Live-success)](https://fintrack-59ko.onrender.com)
+[![CI](https://github.com/SachinVerma011/Fintrack/actions/workflows/fintrack-ci.yml/badge.svg)](https://github.com/SachinVerma011/Fintrack/actions)
+
+**Live Application:** https://fintrack-59ko.onrender.com
+
+### Production Infrastructure
+
+| Component | Technology |
+|---|---|
+| Hosting | Render |
+| Database | Neon PostgreSQL 18 |
+| Backend | Java 21 and Spring Boot |
+| Containerization | Docker |
+| CI/CD | GitHub Actions |
+| Database Migration | Flyway |
+| Email Delivery | Gmail API |
+| Transport Security | HTTPS |
+
+### Deployment Verification
+
+- Public registration and email verification tested
+- Secure login and password recovery tested
+- Multi-user data isolation tested
+- All 11 core live features verified
+- 920 automated tests and 7 additional Gmail tests passed in separate runs
+- Production database backup created and archive readability verified
+- Privacy Policy and Terms of Service available
+
+### Important Notes
+
+- Free hosting may require additional startup time after inactivity.
+- Backup restoration testing and detailed production security review remain outstanding.
+- Gmail API usage is subject to Google policies and sending limits.
+
+[Privacy Policy](https://fintrack-59ko.onrender.com/privacy) |
+[Terms of Service](https://fintrack-59ko.onrender.com/terms)
+
+<!-- FINTRACK-LIVE-END -->
